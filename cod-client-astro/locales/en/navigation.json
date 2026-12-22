@@ -1,0 +1,91 @@
+{
+  "sidebar": {
+    "dashboard": "Home",
+    "orders": "Orders",
+    "orders_abandoned": "Abandoned",
+    "customers": "Customers",
+    "products": "Products",
+    "collections": "Collections",
+    "categories": "Categories",
+    "customer_groups": "Groups",
+    "customer_tags": "Tags",
+    "delivery": "Delivery",
+    "delivery_drivers": "Drivers",
+    "delivery_companies": "Carriers",
+    "delivery_shipping": "Shipping rates",
+    "team": "Team",
+    "settings": "Settings",
+    "general": "Main menu",
+    "reviews": "Reviews",
+    "offers": "Offers",
+    "coupons": "Coupons",
+    "media": "Media library",
+    "landing_pages": "Landing pages",
+    "stock_management": "Stock",
+    "mcp": "AI agents",
+    "store_pages": "Pages",
+    "navigation_menus": "Navigation",
+    "checkout_form": "Checkout form",
+    "online_store": "Online store",
+    "delivery_labels": "Labels",
+    "integrations": "Integrations",
+    "apps": "Apps",
+    "orders_spam": "Spam",
+    "orders_team": "Confirmation team",
+    "costs": "Costs",
+    "ads": "Ads"
+  },
+  "navbar": {
+    "search_placeholder": "Search orders, customers, tracking…"
+  },
+  "theme": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "palette": "Colour",
+    "palette_hint": "Black and white by default. Status colours keep their meaning in every palette.",
+    "appearance_hint": "For this device only.",
+    "palettes": {
+      "mono": "Mono",
+      "pastel": "Pastel",
+      "ocean": "Ocean",
+      "sage": "Sage",
+      "lavender": "Lavender",
+      "sand": "Sand",
+      "custom": "Your colours"
+    },
+    "sidebar": "Sidebar",
+    "sidebars": {
+      "dark": "Dark",
+      "light": "Light",
+      "colour": "Colour"
+    },
+    "custom_make": "Make your own",
+    "custom_hint": "Pick your brand colour. The dashboard works out the rest and keeps every text easy to read, in light and dark.",
+    "custom_colour": "Brand colour",
+    "custom_code": "Colour code",
+    "custom_try": "Try one",
+    "custom_remove": "Remove my colours"
+  },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "collapse_group": "Hide",
+    "expand_group": "Show"
+  },
+  "account": {
+    "label": "Your account",
+    "profile": "Your profile",
+    "sign_out": "Sign out"
+  },
+  "skip_to_content": "Skip to content",
+  "language": {
+    "label": "Language",
+    "arabic": "العربية",
+    "english": "English",
+    "french": "Français"
+  },
+  "badge": {
+    "new": "New"
+  }
+}

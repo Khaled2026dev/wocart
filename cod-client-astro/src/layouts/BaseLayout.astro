@@ -1,0 +1,104 @@
+---
+import "../styles/fonts.css";
+import "../styles/dashboard.css";
+import "../styles/tiptap-editor.scss";
+import { ClientRouter } from "astro:transitions";
+import { ToastHost } from "@/components/ui/ToastHost";
+
+interface Props {
+  title?: string;
+  lang?: "ar" | "en" | "fr";
+}
+
+const { title = "", lang = "ar" } = Astro.props;
+const dir = lang === "ar" ? "rtl" : "ltr";
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <ClientRouter />
+    <script is:inline>
+      // Locale + theme live client-side, but prerendered shells ship ar/rtl/light
+      // defaults. Re-apply prefs before first paint AND after every ClientRouter
+      // swap (astro:after-swap fires synchronously pre-paint, so dir never fights).
+      // https://docs.astro.build/en/guides/view-transitions/
+      var customPaletteCss = function (saved) {
+        var seed = /^#[0-9a-f]{6}([0-9a-f]{2})?$/i;
+        var block = function (seeds) {
+          if (!seeds || typeof seeds !== "object") return null;
+          var lines = [];
+          for (var key in seeds) {
+            if (!/^[a-z0-9-]+$/.test(key) || typeof seeds[key] !== "string" || !seed.test(seeds[key])) return null;
+            lines.push("--p-" + key + ":" + seeds[key]);
+          }
+          return lines.length ? lines.join(";") : null;
+        };
+        var light = saved && block(saved.light);
+        var dark = saved && block(saved.dark);
+        return light && dark ? 'html[data-palette="custom"]{' + light + '}html.dark[data-palette="custom"]{' + dark + "}" : null;
+      };
+      var applyDocumentPrefs = function () {
+        try {
+          var l = localStorage.getItem("locale");
+          if (!l || ["ar", "en", "fr"].indexOf(l) === -1) {
+            var m = document.cookie.match(/(?:^|; )locale=(ar|en|fr)/);
+            l = m ? m[1] : "ar";
+          }
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") t = "light";
+          document.documentElement.classList.toggle("dark", t === "dark");
+          document.documentElement.style.colorScheme = t;
+          var side = localStorage.getItem("sidebar");
+          if (side === "light" || side === "colour") document.documentElement.dataset.sidebar = side;
+          else delete document.documentElement.dataset.sidebar;
+          var p = localStorage.getItem("palette");
+          var own = p === "custom" ? customPaletteCss(JSON.parse(localStorage.getItem("palette-custom") || "null")) : null;
+          if (own) {
+            var tag = document.getElementById("cf-palette-custom") || document.head.appendChild(document.createElement("style"));
+            tag.id = "cf-palette-custom";
+            tag.textContent = own;
+            document.documentElement.dataset.palette = "custom";
+          } else if (["pastel", "ocean", "sage", "lavender", "sand"].indexOf(p) === -1) delete document.documentElement.dataset.palette;
+          else document.documentElement.dataset.palette = p;
+        } catch (e) {}
+      };
+      var applyStoreIdentity = function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem("store-identity") || "null");
+          var name = saved && saved.name;
+          if (!document.title || name) document.title = name || location.hostname.replace(/^(app|admin|dashboard)\./, "");
+          var link = document.querySelector('link[rel="icon"]');
+          if (link && saved && saved.icon) link.href = saved.icon;
+        } catch (e) {}
+      };
+      applyDocumentPrefs();
+      applyStoreIdentity();
+      // is:inline scripts re-execute on every swap — bind the listener once.
+      if (!window.__codflowPrefsBound) {
+        window.__codflowPrefsBound = true;
+        document.addEventListener("astro:after-swap", applyDocumentPrefs);
+        document.addEventListener("astro:after-swap", applyStoreIdentity);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-background font-sans text-foreground antialiased">
+    <!--
+      THESIS: CodFlow is a merchant workbench, not a marketing dashboard; utility wins over decoration.
+      OWN-WORLD: A quiet neutral canvas, compact bordered surfaces, and one commerce-green action color.
+      STORY: Merchants scan orders, make a decision, and move shipments forward without visual noise.
+      FIRST VIEWPORT: Persistent navigation at left, utility search above, page title and order work surface below.
+      FORM: Shopify Admin / Polaris-inspired operational shell, rebuilt for CodFlow's COD workflow.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
+    <ToastHost client:only="react" transition:persist="codflow-toast-host" />
+    <slot />
+  </body>
+</html>
